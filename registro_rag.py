@@ -40,7 +40,7 @@ def registrar_consulta(pregunta, persist_directory, k=3):
     tiempos = {}
 
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
-    chat_model = ChatGoogleGenerativeAI(model="gemini-2.0-flash")
+    chat_model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
     with medir(tiempos, "embed_y_busqueda"):
         vectorstore = Chroma(
@@ -69,7 +69,7 @@ def registrar_consulta(pregunta, persist_directory, k=3):
 if __name__ == "__main__":
     ruta_indice = os.path.abspath("vectorstore")
 
-    # 3 preguntas del Bloque 27 con k=3, mas la primera repetida con k=6
+    # 3 preguntas del Bloque 27 con k=3,python registro_rag.py mas la primera repetida con k=6
     # (como el corpus tiene 5 docs, k=6 trae los 5 y igual sube input_tokens)
     pruebas = [
         ("¿Cuánto plazo tengo para denunciar un siniestro?", 3),
