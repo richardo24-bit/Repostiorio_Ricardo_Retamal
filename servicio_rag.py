@@ -148,7 +148,18 @@ def responder(pregunta, k=3):
             total_tokens=uso.get("total_tokens"),
         )
 
-        fuentes = sorted({d.metadata.get("fuente", "sin_fuente") for d in limpios})
+        texto_minuscula = texto_respuesta.lower()
+        sin_respaldo = (
+            SIN_CONTEXTO.lower() in texto_minuscula
+            or "no tengo informacion" in texto_minuscula
+            or "no encuentro esa informacion" in texto_minuscula
+            or "no alcanza" in texto_minuscula
+        )
+        fuentes = (
+            []
+            if sin_respaldo
+            else sorted({d.metadata.get("fuente", "sin_fuente") for d in limpios})
+        )
         return {
             "trace_id": trace_id_var.get(),
             "respuesta": texto_respuesta,
