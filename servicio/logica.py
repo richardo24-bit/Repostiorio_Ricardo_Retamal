@@ -12,6 +12,6 @@ def responder(pregunta: str) -> tuple[str, list[str]]:
     return str(resultado.get("respuesta", "")), list(resultado.get("fuentes", []))
 
 
-def estado_siniestro(siniestro_id: str) -> str:
-    """Devuelve el estado simulado del siniestro o 'sin informacion'."""
-    return SINIESTROS_SIMULADOS.get(siniestro_id, "sin informacion")
+def estado_siniestro(siniestro_id: str) -> str | None:
+    """Devuelve el estado simulado o None si el identificador no existe."""
+    return SINIESTROS_SIMULADOS.get(siniestro_id)

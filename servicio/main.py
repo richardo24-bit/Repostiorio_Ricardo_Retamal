@@ -1,13 +1,26 @@
-from fastapi import FastAPI
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Path
 
 from servicio import logica
-from servicio.esquemas import Consulta, EstadoSiniestro, Respuesta
+from servicio.errores import registrar
+from servicio.esquemas import Consulta, ErrorRespuesta, EstadoSiniestro, Respuesta
 
 app = FastAPI(
     title="Asistente Siniestros Automotrices",
-    version="0.1.0",
+    version="0.2.0",
     description="Consulta documental sobre denuncio y liquidacion, y estado simulado de siniestros.",
 )
+registrar(app)
+
+ERRORES_SINIESTRO = {
+    404: {"model": ErrorRespuesta, "description": "El siniestro no existe."},
+    422: {"model": ErrorRespuesta, "description": "Identificador con formato invalido."},
+}
+
+ERRORES_CONSULTA = {
+    422: {"model": ErrorRespuesta, "description": "La consulta no cumple las reglas."},
+}
 
 
 @app.get("/salud", tags=["sistema"], summary="Comprobar el servicio")
@@ -21,6 +34,7 @@ def salud():
     response_model=Respuesta,
     tags=["consultas"],
     summary="Consultar denuncio y liquidacion",
+    responses=ERRORES_CONSULTA,
 )
 def consultar(consulta: Consulta):
     """Devuelve la respuesta y las fuentes que la respaldan."""
@@ -33,10 +47,20 @@ def consultar(consulta: Consulta):
     response_model=EstadoSiniestro,
     tags=["siniestros"],
     summary="Consultar el estado de un siniestro",
+    responses=ERRORES_SINIESTRO,
 )
-def consultar_siniestro(siniestro_id: str):
-    """Devuelve el estado del siniestro segun los datos simulados."""
-    return EstadoSiniestro(
-        siniestro_id=siniestro_id,
-        estado=logica.estado_siniestro(siniestro_id),
-    )
+def consultar_siniestro(
+    siniestro_id: Annotated[
+        str,
+        Path(
+            pattern=r"^SIN-\d{4}-\d{3}$",
+            description="Identificador con formato SIN-AAAA-NNN.",
+            examples=["SIN-2026-001"],
+        ),
+    ]
+):
+    """Devuelve el estado simulado del siniestro o 404 si no existe."""
+    estado = logica.estado_siniestro(siniestro_id)
+    if estado is None:
+        raise HTTPException(404, f"No existe el siniestro {siniestro_id}.")
+    return EstadoSiniestro(siniestro_id=siniestro_id, estado=estado)
