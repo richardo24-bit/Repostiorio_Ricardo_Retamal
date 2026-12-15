@@ -3,7 +3,7 @@ from servicio.contratos import Fragmento, exigir
 MANUAL = [
     {
         "fuente": "manual_denuncios.md",
-        "palabras": ("denunci", "denuncio", "plazo", "declarar", "siniestro"),
+        "palabras": ("denunci", "denuncio", "plazo", "declarar"),
         "texto": (
             "El denuncio de siniestro debe ingresarse dentro del plazo "
             "establecido en la poliza indicando fecha, lugar y relato."
