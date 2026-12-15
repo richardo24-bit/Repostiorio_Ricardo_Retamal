@@ -3,7 +3,7 @@
 
 | Campo | Valor |
 |---|---|
-| Commit del código | 70f3b5a (con cambios sin confirmar) |
+| Commit del código | 62c4917 (sin cambios) |
 
 Pruebas automáticas: 74 pasan, 0 fallan
 Escenarios: 14 de 14 cumplidos
@@ -39,12 +39,12 @@ Escenarios: 14 de 14 cumplidos
 
 ## Qué se observó
 
-[COMPLETAR]
+Los 14 escenarios pasaron en la corrida contra la API y las 74 pruebas de pytest quedaron en verde tras quitar "siniestro" de manual_denuncios.md, evitar agregar "cobertura" en manual_liquidacion.md para no romper V-02, y ajustar E-14 a la disponibilidad de repuestos.
 
 ## Qué no se probó
 
-[COMPLETAR]
+No se probó el modelo real de Gemini ni cargas concurrentes con múltiples usuarios. Las respuestas provienen del modelo simulado y de la recuperación documental en memoria, por lo que no demuestran el comportamiento del modelo real ni un índice externo.
 
 ## Siguiente paso
 
-[COMPLETAR]
+Integrar el cliente real de Gemini con su configuración de entorno, ejecutar las pruebas de contrato sin omitir las del modelo real y contrastar la suite completa con y sin respaldo activo.
