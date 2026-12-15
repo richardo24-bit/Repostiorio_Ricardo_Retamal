@@ -1,3 +1,5 @@
+from servicio.contratos import Fragmento, exigir
+
 MANUAL = [
     {
         "fuente": "manual_denuncios.md",
@@ -71,4 +73,13 @@ def ejecutar(pregunta, modelo=None):
     fragmentos = recuperar(pregunta)
     prompt = construir_prompt(pregunta, fragmentos)
     texto = modelo.generar(prompt)
+    return empaquetar(texto, fragmentos)
+
+def ejecutar(pregunta, modelo=None):
+    modelo = modelo or ModeloSimulado()
+    fragmentos = recuperar(pregunta)
+    exigir(list[Fragmento], fragmentos, "recuperar")
+    prompt = construir_prompt(pregunta, fragmentos)
+    texto = modelo.generar(prompt)
+    exigir(str, texto, "generar")
     return empaquetar(texto, fragmentos)
