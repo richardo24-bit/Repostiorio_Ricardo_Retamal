@@ -1,17 +1,14 @@
-import servicio_rag
+from servicio import cadena
 
-SINIESTROS_SIMULADOS = {
-    "SIN-2026-001": "en liquidacion, revision de presupuesto en taller",
-    "SIN-2026-002": "liquidacion aprobada, pendiente de pago",
+SINIESTROS = {
+    "SIN-2026-001": "en liquidacion",
+    # Agrega aquí los demás siniestros simulados que usaba tu servicio
 }
 
 
-def responder(pregunta: str) -> tuple[str, list[str]]:
-    """Invoca el servicio RAG existente y devuelve (respuesta, fuentes)."""
-    resultado = servicio_rag.responder(pregunta)
-    return str(resultado.get("respuesta", "")), list(resultado.get("fuentes", []))
+def responder(pregunta):
+    return cadena.ejecutar(pregunta)
 
 
-def estado_siniestro(siniestro_id: str) -> str | None:
-    """Devuelve el estado simulado o None si el identificador no existe."""
-    return SINIESTROS_SIMULADOS.get(siniestro_id)
+def estado_siniestro(siniestro_id):
+    return SINIESTROS.get(siniestro_id)
