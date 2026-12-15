@@ -3,10 +3,10 @@
 
 | Campo | Valor |
 |---|---|
-| Commit del código | 884b6f6 (con cambios sin confirmar) |
+| Commit del código | 70f3b5a (con cambios sin confirmar) |
 
 Pruebas automáticas: 74 pasan, 0 fallan
-Escenarios: 0 de 14 cumplidos
+Escenarios: 14 de 14 cumplidos
 
 ## Componentes
 
@@ -21,20 +21,20 @@ Escenarios: 0 de 14 cumplidos
 
 | Escenario | Categoría | Resultado |
 |---|---|---|
-| E-01 | frecuente | falla |
-| E-02 | frecuente | falla |
-| E-03 | variante | falla |
-| E-04 | variante | falla |
-| E-05 | variante | falla |
-| E-06 | variante | falla |
-| E-07 | compuesta | falla |
-| E-08 | fuera de alcance | falla |
-| E-09 | fuera de alcance | falla |
-| E-10 | sin mezcla | falla |
-| E-11 | error esperado | falla |
-| E-12 | error esperado | falla |
-| E-13 | control | falla |
-| E-14 | control | falla |
+| E-01 | frecuente | pasa |
+| E-02 | frecuente | pasa |
+| E-03 | variante | pasa |
+| E-04 | variante | pasa |
+| E-05 | variante | pasa |
+| E-06 | variante | pasa |
+| E-07 | compuesta | pasa |
+| E-08 | fuera de alcance | pasa |
+| E-09 | fuera de alcance | pasa |
+| E-10 | sin mezcla | pasa |
+| E-11 | error esperado | pasa |
+| E-12 | error esperado | pasa |
+| E-13 | control | pasa |
+| E-14 | control | pasa |
 <!-- AUTO:FIN -->
 
 ## Qué se observó

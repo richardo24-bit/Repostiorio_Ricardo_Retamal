@@ -86,7 +86,7 @@ def modelo_activo():
 def construir_zona_automatica():
     commit, estado = info_commit()
     pasan, fallan, _ = ejecutar_pytest()
-    resultados = ee.correr()
+    resultados = ee.correr("api")
     total = len(resultados)
     cumplidos = sum(1 for r in resultados if not r["motivos"])
 
