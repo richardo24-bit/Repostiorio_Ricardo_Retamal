@@ -12,3 +12,4 @@ eval_type_backport
 bcrypt<5
 langchain-google-genai
 langchain-chroma
+langgraph
