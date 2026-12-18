@@ -16,12 +16,50 @@ Verifica que el servicio HTTP esta activo.
 |--------|-------------|
 | 200 | Respuesta correcta. |
 
+**Campos de la respuesta**
+
+| Campo | Significado |
+|-------|-------------|
+| `estado` | ok si hay un modelo que pueda responder; error si no. |
+| `modelo_activo` | Modelo que atiende ahora: simulado, real o respaldo. Con estado error, ninguno. |
+| `entorno` | Valor de ENTORNO: desarrollo o produccion. |
+| `modelo` | configurado si hay GEMINI_API_KEY; sin clave si no. |
+| `motivo` | Solo con estado error: por que no hay modelo. |
+
 **Ejemplos**
 
 #### E-01. El servicio esta listo
 
 ```
 curl -s http://127.0.0.1:8000/salud
+```
+
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/salud'); print(r.status_code, r.json())"
+```
+
+Respuesta: estado **200**.
+
+```json
+{
+  "estado": "ok"
+}
+```
+
+#### E-08. El servicio pide un modelo que no esta disponible
+
+Se obtiene arrancando el servicio con `MODELO=real` y sin `GEMINI_API_KEY`.
+
+```
+curl -s http://127.0.0.1:8000/salud
+```
+
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/salud'); print(r.status_code, r.json())"
 ```
 
 Respuesta: estado **200**.
@@ -61,6 +99,12 @@ curl -s -X POST http://127.0.0.1:8000/consultas \
   -d '{"pregunta": "Cual es el plazo para devolver?"}'
 ```
 
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Cual es el plazo para devolver?'}); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **200**.
 
 ```json
@@ -81,6 +125,12 @@ curl -s -X POST http://127.0.0.1:8000/consultas \
   -d '{"pregunta": "Cubren danos por meteoritos?"}'
 ```
 
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Cubren danos por meteoritos?'}); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **200**.
 
 ```json
@@ -98,6 +148,12 @@ curl -s -X POST http://127.0.0.1:8000/consultas \
   -d '{"question": "plazo para devolver"}'
 ```
 
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'question': 'plazo para devolver'}); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **422**.
 
 ```json
@@ -109,6 +165,34 @@ Respuesta: estado **422**.
       "campo": "pregunta",
       "problema": "Field required"
     }
+  ]
+}
+```
+
+#### E-09. Una consulta cuando el modelo no esta disponible
+
+Se obtiene arrancando el servicio con `MODELO=real` y sin `GEMINI_API_KEY`.
+
+```
+curl -s -X POST http://127.0.0.1:8000/consultas \
+  -H "Content-Type: application/json" \
+  -d '{"pregunta": "Cual es el plazo para devolver?"}'
+```
+
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Cual es el plazo para devolver?'}); print(r.status_code, r.json())"
+```
+
+Respuesta: estado **200**.
+
+```json
+{
+  "respuesta": "El denuncio de siniestro debe ingresarse dentro del plazo establecido en la poliza indicando fecha, lugar y relato.",
+  "fuentes": [
+    "manual_denuncios.md",
+    "manual.pdf"
   ]
 }
 ```
@@ -133,12 +217,26 @@ Devuelve el estado simulado del siniestro o 404 si no existe.
 | 404 | El siniestro no existe. |
 | 422 | Identificador con formato invalido. |
 
+**Siniestros que existen (datos simulados)**
+
+| Siniestro | Estado |
+|-----------|--------|
+| `SIN-2026-001` | en evaluacion (datos simulados) |
+
+Cualquier otro siniestro da 404.
+
 **Ejemplos**
 
 #### E-05. Un siniestro que existe
 
 ```
 curl -s http://127.0.0.1:8000/siniestros/SIN-2026-001
+```
+
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/siniestros/SIN-2026-001'); print(r.status_code, r.json())"
 ```
 
 Respuesta: estado **200**.
@@ -156,6 +254,12 @@ Respuesta: estado **200**.
 curl -s http://127.0.0.1:8000/siniestros/SIN-9999-999
 ```
 
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/siniestros/SIN-9999-999'); print(r.status_code, r.json())"
+```
+
 Respuesta: estado **404**.
 
 ```json
@@ -169,6 +273,12 @@ Respuesta: estado **404**.
 
 ```
 curl -s http://127.0.0.1:8000/siniestros/1001
+```
+
+En Windows PowerShell, o si prefieres Python:
+
+```
+python -c "import httpx2; r = httpx2.get('http://127.0.0.1:8000/siniestros/1001'); print(r.status_code, r.json())"
 ```
 
 Respuesta: estado **422**.
