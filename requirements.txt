@@ -8,3 +8,7 @@ httpx2
 requests
 pytest
 google-genai
+eval_type_backport
+bcrypt<5
+langchain-google-genai
+langchain-chroma
