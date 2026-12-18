@@ -1,5 +1,6 @@
-## Descripción
 # Asistente de Soporte de Siniestros
+
+## Descripción
 
 Servicio en Python (FastAPI) que responde consultas sobre denuncios, liquidación de siniestros y condiciones generales citando la fuente de cada respuesta. Opera en modo simulado local (sin red ni claves), incluye una interfaz web mínima en Docker Compose, validación de contratos, detección mecánica de alucinaciones, defensas contra inyección de prompt y prevención de fugas de datos.
 
@@ -45,15 +46,12 @@ Variables de entorno:
 ## Cómo arrancar
 1. **Con Docker Compose (API + interfaz web):** con Docker Desktop abierto y los puertos libres, ejecuta `docker compose up -d --build`. Quedarán disponibles la API y documentación interactiva en `http://127.0.0.1:8000/docs` y la interfaz web en `http://127.0.0.1:8080`.
 2. **Sin Docker (servicio FastAPI, modo simulado):** con el entorno virtual activo en la terminal, ejecuta:
+
 ```bash
 python -m uvicorn servicio.main:app --port 8000
+```
+
 Quedarán disponibles `http://127.0.0.1:8000/docs` y `http://127.0.0.1:8000/salud`.
-### Paso 2: Asegúrate de que `pytest` esté en `requirements.txt` (si no lo está)
-Comprueba y agrégalo solo si falta:
-
-```bash
-grep -q "^pytest" requirements.txt || echo "pytest" >> requirements.txt
-
 
 ## Cómo comprobar que funciona
 1. **Con Docker Compose:**
