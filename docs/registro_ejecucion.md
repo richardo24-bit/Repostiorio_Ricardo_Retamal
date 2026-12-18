@@ -3,7 +3,7 @@
 
 | Campo | Valor |
 |---|---|
-| Commit del código | 8d6428f (sin cambios) |
+| Commit del código | 005df7f (sin cambios) |
 
 Pruebas automáticas: 134 pasan, 0 fallan
 Escenarios: 14 de 14 cumplidos
