@@ -102,7 +102,7 @@ def paso(resultados, id_, nombre, ok, evidencia):
 
 
 def recorrido(resultados):
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory() as tmp:
         clon = Path(tmp) / "proyecto"
         r = subprocess.run(
             ["git", "clone", "--quiet", ".", str(clon)],

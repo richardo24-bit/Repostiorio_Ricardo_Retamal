@@ -14,20 +14,35 @@ Servicio en Python (FastAPI) que responde consultas sobre denuncios, liquidació
 ## Instalación para desarrollo
 Todos los comandos se ejecutan **desde la raíz del repositorio** (`Repostiorio_Ricardo_Retamal`).
 
-1. **Crea el entorno virtual:**
-   - Windows: `python -m venv venv`
-   - macOS / Linux: `python3 -m venv .venv`
-2. **Activa el entorno virtual:**
-   - Windows (CMD / PowerShell): `venv\Scripts\activate` *(si PowerShell bloquea la ejecución de scripts, ejecuta primero `Set-ExecutionPolicy -Scope Process RemoteSigned`)*
-   - macOS / Linux: `source .venv/bin/activate`
-3. **Actualiza `pip` e instala las dependencias:**
-   - Windows: `python -m pip install --upgrade pip && python -m pip install -r requirements.txt`
-   - macOS / Linux: `python -m pip install --upgrade pip && python -m pip install -r requirements.txt`
+1. Crea el entorno virtual:
+```bash
+python -m venv .venv
+```
+En Windows: `python -m venv venv`.
+
+2. Activa el entorno virtual:
+```bash
+source .venv/bin/activate
+```
+En Windows (CMD / PowerShell): `venv\Scripts\activate` *(si PowerShell bloquea la ejecución de scripts, ejecuta primero `Set-ExecutionPolicy -Scope Process RemoteSigned`)*.
+
+3. Actualiza `pip`:
+```bash
+python -m pip install --upgrade pip
+```
+
+4. Instala las dependencias:
+```bash
+python -m pip install -r requirements.txt
+```
 
 ## Configuración
 1. Copia la plantilla de variables de entorno en la raíz del proyecto:
-   - Windows (PowerShell): `Copy-Item .env.example .env`
-   - macOS / Linux: `cp .env.example .env`
+```bash
+cp .env.example .env
+```
+En Windows (PowerShell): `Copy-Item .env.example .env`.
+
 2. El archivo `.env` no se sube a Git ni entra a la imagen de Docker (está protegido en `.gitignore` y `.dockerignore`).
 
 Variables de entorno:
@@ -48,8 +63,10 @@ Variables de entorno:
    - `http://127.0.0.1:8000/salud` debe devolver HTTP `200` con `"estado": "ok"`.
    - Abre `http://127.0.0.1:8080`, escribe una pregunta y verifica que devuelva la respuesta con `fuentes`.
 2. **En memoria con `TestClient` desde la raíz:**
-   `python -c "import json; from fastapi.testclient import TestClient; from servicio.main import app; r = TestClient(app).post('/consultas', json={'pregunta': '  CUAL ES EL PLAZO PARA DEVOLVER?'}); print(r.status_code, json.dumps(r.json(), ensure_ascii=False, indent=2))"`
-   Resultado esperado: estado `200`, una respuesta sobre el plazo establecido en la póliza y `fuentes` con `["manual_denuncios.md", "manual.pdf"]`.
+```bash
+python -c "import json; from fastapi.testclient import TestClient; from servicio.main import app; r = TestClient(app).post('/consultas', json={'pregunta': '  CUAL ES EL PLAZO PARA DEVOLVER?'}); print(r.status_code, json.dumps(r.json(), ensure_ascii=False, indent=2))"
+```
+Resultado esperado: estado `200`, una respuesta sobre el plazo establecido en la póliza y `fuentes` con `["manual_denuncios.md", "manual.pdf"]`.
 
 ## Pruebas y verificaciones
 Desde la raíz y con el entorno virtual activo:
