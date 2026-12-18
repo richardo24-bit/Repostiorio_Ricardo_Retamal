@@ -1,3 +1,4 @@
+## Descripción
 # Asistente de Soporte de Siniestros
 
 Servicio en Python (FastAPI) que responde consultas sobre denuncios, liquidación de siniestros y condiciones generales citando la fuente de cada respuesta. Opera en modo simulado local (sin red ni claves), incluye una interfaz web mínima en Docker Compose, validación de contratos, detección mecánica de alucinaciones, defensas contra inyección de prompt y prevención de fugas de datos.
