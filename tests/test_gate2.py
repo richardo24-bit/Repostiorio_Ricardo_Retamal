@@ -1,3 +1,11 @@
+import os
+import pytest
+
+pytestmark = pytest.mark.skipif(
+    True,
+    reason="Requiere credenciales reales de Google Cloud / Gemini para embeddings",
+)
+
 import logging
 from langgraph.types import Command
 from servicio_rag import HUELLA_PROMPT_ACTIVO, crear_app_supervision, responder
