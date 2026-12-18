@@ -2,8 +2,8 @@
 
 Fecha: 2026-12-18
 Modo: con Docker
-Huella de la evidencia: afb4e00042f5
-Puntaje: 99.4 de 100 (umbral 60)
+Huella de la evidencia: d839a5e58f6d
+Puntaje: 100.0 de 100 (umbral 60)
 Nota: 7.0 (escala 1 a 7; 60 puntos dan 4.0)
 Resultado: APRUEBA
 
@@ -16,7 +16,7 @@ Resultado: APRUEBA
 | C3 | Integracion IA, orquestacion y RAG | 15 | 15.0 | mitigaciones 17/17, ia 25/25 |
 | C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 6/6, api_md 1/1, dockerfile 7/7, compose 7/7 |
 | C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 134/134, matriz 6/6, parciales 5/5 |
-| C6 | Seguridad, riesgos y trazabilidad | 10 | 9.4 | riesgos 6/6, secretos 5/5, registro 5/6 |
+| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 5/5, registro 6/6 |
 | C7 | Documentacion tecnica | 5 | 5.0 | readme 8/8, transferencia 6/6 |
 | C8 | Demo y defensa tecnica | 10 | 10.0 | guion 8/8, demo 8/8, respaldo 8/8 |
 

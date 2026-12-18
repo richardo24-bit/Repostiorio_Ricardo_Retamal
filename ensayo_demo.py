@@ -26,7 +26,7 @@ WINDOWS = os.name == "nt"
 MINUTOS_DE_DEMO = 2
 SEGUNDOS_POR_PASO = 8
 TOPE_DE_RESPUESTA = 2.0
-PREGUNTA = "Cual es el plazo para devolver?"
+PREGUNTA = "Cual es el plazo para hacer el denuncio?"
 
 
 def consulta(texto):
@@ -46,11 +46,11 @@ PASOS = [
     },
     {
         "id": "PASO-2", "titulo": "Una respuesta con su fuente",
-        "dices": "Pregunto por el plazo de devolucion. Responde "
-        "usando el manual y cita las fuentes.",
+        "dices": "Pregunto por el plazo de denuncio. Responde "
+        "usando el manual y cita la fuente.",
         "servidor": "con_modelo",
         "peticion": consulta(PREGUNTA),
-        "estado": 200, "contiene": ["manual.pdf"],
+        "estado": 200, "contiene": ["manual_denuncios.md"],
     },
     {
         "id": "PASO-3", "titulo": "El estado de un siniestro",

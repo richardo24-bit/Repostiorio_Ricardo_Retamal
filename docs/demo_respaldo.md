@@ -3,7 +3,7 @@
 Si la demo falla en vivo, muestra esta pagina: es lo que
 devolvio cada paso la ultima vez que se ensayo.
 
-Huella del respaldo: 1f981278929f
+Huella del respaldo: 6081d1386a5c
 
 ## PASO-1 Servicio vivo
 
@@ -19,14 +19,14 @@ Respuesta (200):
 
 ## PASO-2 Una respuesta con su fuente
 
-Que dices: Pregunto por el plazo de devolucion. Responde usando el manual y cita las fuentes.
+Que dices: Pregunto por el plazo de denuncio. Responde usando el manual y cita la fuente.
 
-Peticion: `POST /consultas con {"pregunta": "Cual es el plazo para devolver?"}`
+Peticion: `POST /consultas con {"pregunta": "Cual es el plazo para hacer el denuncio?"}`
 
 Respuesta (200):
 
 ```
-{"respuesta":"El denuncio de siniestro debe ingresarse dentro del plazo establecido en la poliza indicando fecha, lugar y relato.","fuentes":["manual_denuncios.md","manual.pdf"]}
+{"respuesta":"El denuncio de siniestro debe ingresarse dentro del plazo establecido en la poliza indicando fecha, lugar y relato.","fuentes":["manual_denuncios.md"]}
 ```
 
 ## PASO-3 El estado de un siniestro
@@ -81,7 +81,7 @@ Respuesta (200):
 
 Que dices: Arranco otra copia con el modelo real y sin clave. No contesta con otro modelo: responde 503 y dice por que.
 
-Peticion: `POST /consultas con {"pregunta": "Cual es el plazo para devolver?"}`
+Peticion: `POST /consultas con {"pregunta": "Cual es el plazo para hacer el denuncio?"}`
 
 Respuesta (503):
 
