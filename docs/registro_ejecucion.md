@@ -3,9 +3,9 @@
 
 | Campo | Valor |
 |---|---|
-| Commit del código | 2f1b9a4 (sin cambios) |
+| Commit del código | 10f0627 (con cambios sin confirmar) |
 
-Pruebas automáticas: 74 pasan, 0 fallan
+Pruebas automáticas: 134 pasan, 0 fallan
 Escenarios: 14 de 14 cumplidos
 
 ## Componentes

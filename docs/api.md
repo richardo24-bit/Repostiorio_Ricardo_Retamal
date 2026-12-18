@@ -88,6 +88,7 @@ Devuelve la respuesta y las fuentes que la respaldan.
 |--------|-------------|
 | 200 | Respuesta correcta. |
 | 422 | La consulta no cumple las reglas. |
+| 503 | El modelo no esta disponible. |
 
 **Ejemplos**
 
@@ -185,15 +186,12 @@ En Windows PowerShell, o si prefieres Python:
 python -c "import httpx2; r = httpx2.post('http://127.0.0.1:8000/consultas', json={'pregunta': 'Cual es el plazo para devolver?'}); print(r.status_code, r.json())"
 ```
 
-Respuesta: estado **200**.
+Respuesta: estado **503**.
 
 ```json
 {
-  "respuesta": "El denuncio de siniestro debe ingresarse dentro del plazo establecido en la poliza indicando fecha, lugar y relato.",
-  "fuentes": [
-    "manual_denuncios.md",
-    "manual.pdf"
-  ]
+  "codigo": "modelo_no_disponible",
+  "mensaje": "El modelo no esta disponible: falta GEMINI_API_KEY."
 }
 ```
 

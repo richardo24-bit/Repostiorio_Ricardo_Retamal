@@ -1,6 +1,8 @@
+import os
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path
+from fastapi.responses import JSONResponse
 
 from servicio import logica
 from servicio.errores import registrar
@@ -20,6 +22,7 @@ ERRORES_SINIESTRO = {
 
 ERRORES_CONSULTA = {
     422: {"model": ErrorRespuesta, "description": "La consulta no cumple las reglas."},
+    503: {"model": ErrorRespuesta, "description": "El modelo no esta disponible."},
 }
 
 
@@ -38,6 +41,14 @@ def salud():
 )
 def consultar(consulta: Consulta):
     """Devuelve la respuesta y las fuentes que la respaldan."""
+    if os.environ.get("MODELO", "simulado") == "real" and not os.environ.get("GEMINI_API_KEY"):
+        return JSONResponse(
+            status_code=503,
+            content={
+                "codigo": "modelo_no_disponible",
+                "mensaje": "El modelo no esta disponible: falta GEMINI_API_KEY.",
+            },
+        )
     texto, fuentes = logica.responder(consulta.pregunta)
     return Respuesta(respuesta=texto, fuentes=fuentes)
 
