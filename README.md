@@ -14,27 +14,14 @@ Servicio en Python (FastAPI) que responde consultas sobre denuncios, liquidació
 ## Instalación para desarrollo
 Todos los comandos se ejecutan **desde la raíz del repositorio** (`Repostiorio_Ricardo_Retamal`).
 
-1. Crea el entorno virtual:
 ```bash
 python -m venv .venv
-```
-En Windows: `python -m venv venv`.
-
-2. Activa el entorno virtual:
-```bash
 source .venv/bin/activate
-```
-En Windows (CMD / PowerShell): `venv\Scripts\activate` *(si PowerShell bloquea la ejecución de scripts, ejecuta primero `Set-ExecutionPolicy -Scope Process RemoteSigned`)*.
-
-3. Actualiza `pip`:
-```bash
 python -m pip install --upgrade pip
-```
-
-4. Instala las dependencias:
-```bash
 python -m pip install -r requirements.txt
 ```
+
+En Windows (CMD / PowerShell), crea el entorno con `python -m venv venv` y actívalo con `venv\Scripts\activate` *(si PowerShell bloquea la ejecución de scripts, ejecuta primero `Set-ExecutionPolicy -Scope Process RemoteSigned`)*.
 
 ## Configuración
 1. Copia la plantilla de variables de entorno en la raíz del proyecto:
