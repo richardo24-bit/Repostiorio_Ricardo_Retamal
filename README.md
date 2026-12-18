@@ -18,6 +18,7 @@ Todos los comandos se ejecutan **desde la raíz del repositorio** (`Repostiorio_
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
+python -m pip install "cryptography<45"
 python -m pip install -r requirements.txt
 ```
 
