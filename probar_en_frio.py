@@ -76,7 +76,7 @@ def puerto_libre():
 def pedir(ruta, cuerpo=None):
     datos = json.dumps(cuerpo).encode() if cuerpo else None
     peticion = urllib.request.Request(
-        f"[http://127.0.0.1](http://127.0.0.1):{PUERTO}{ruta}",
+        f"http://127.0.0.1:{PUERTO}{ruta}",
         data=datos,
         headers={"Content-Type": "application/json"},
     )
