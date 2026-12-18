@@ -1,4 +1,8 @@
-from servicio import cadena
+import logging
+
+from servicio import cadena, respaldo
+
+logger = logging.getLogger("servicio")
 
 SINIESTROS = {
     "SIN-2026-001": "en liquidacion",
@@ -7,7 +11,14 @@ SINIESTROS = {
 
 
 def responder(pregunta):
-    return cadena.ejecutar(pregunta)
+    modelo = respaldo.elegir_modelo()
+    texto, fuentes = cadena.ejecutar(pregunta, modelo)
+    logger.info(
+        "consulta atendida longitud=%d fuentes=%d",
+        len(pregunta),
+        len(fuentes),
+    )
+    return texto, fuentes
 
 
 def estado_siniestro(siniestro_id):

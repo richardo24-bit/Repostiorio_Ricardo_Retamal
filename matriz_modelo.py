@@ -111,6 +111,11 @@ MATRIZ = [
             "fuentes": [],
         },
         "cubre": ["RF-02", "CA-03"],
+        "hallazgo": {
+            "clasificacion": "limitacion",
+            "decision": "declarada: la recuperacion por palabras no "
+            "distingue el sentido de envio",
+        },
     },
     {
         "id": "MP-09",
