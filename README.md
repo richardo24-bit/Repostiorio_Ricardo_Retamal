@@ -75,18 +75,25 @@ Desde la raíz y con el entorno virtual activo:
 7. **Documentación y prueba en frío (Bloque 44):** `python contar_friccion.py --readme README.md`, `python verificar_readme.py` y `python probar_en_frio.py`.
 
 ## Decisiones técnicas
-- **Recuperación por palabras clave con normalización (`sin_tildes`), sin embeddings.** El manual de siniestros es pequeño y se priorizó un resultado repetible, rápido y sin red ni claves. *Costo:* no distingue el sentido de una palabra ambigua (`MP-08`).
-- **Defensa en capas (entrada, fragmentos y salida) con reglas deterministas.** Las reglas en `servicio/seguridad.py` y `servicio/fundamentacion.py` frenan inyecciones habituales, fugas de secretos y datos no respaldados sin costo de red. *Costo:* no detectan órdenes disfrazadas con guiones (`A-07`) ni cifras escritas en letras (`H-05`).
-- **Configuración leída bajo demanda (`servicio/config.py`).** Las variables se leen al usarse y no al importar el módulo, para que el servicio arranque sin clave. *Costo:* el error por falta de clave aparece al invocar el modelo real, no al iniciar el servidor.
-- **Dos contenedores en Compose con `depends_on: service_healthy`.** La interfaz llama a la API por el nombre del servicio (`http://api:8000`) y no tiene acceso directo a la clave. *Costo:* requiere mantener dos `Dockerfile` y esperar el `HEALTHCHECK` al arrancar.
-- **Validación de contratos antes de filtrar fragmentos.** En `servicio/cadena.py`, `exigir(list[Fragmento], ...)` se ejecuta antes de `sin_fragmentos_sospechosos` para fallar con un error de contrato explícito y no con un `KeyError`. *Costo:* agrega una validación en memoria por consulta.
-- **Registros sin texto de usuario.** `servicio/logica.py` registra solo la longitud de la pregunta y la cantidad de fuentes (`F-01`) para evitar filtrar datos personales en logs. *Costo:* menos contexto directo al depurar sin reproducir la consulta.
-- **Verificación en memoria con dobles (`dobles.py`).** Los ataques de inyección y alucinaciones se prueban contra `ModeloVulnerable` y `ModeloAlucinador`, nunca contra un servicio real con claves. *Costo:* no sustituye la evaluación periódica sobre un modelo real en producción.
+
+El detalle de cada una, con las alternativas descartadas y lo que cuesta, está en `docs/decisiones.md`.
+
+- **Recuperación por palabras clave, sin embeddings (D-01).** El manual es pequeño y se quiere un resultado repetible, sin red ni claves. El costo está en las limitaciones: no distingue el sentido.
+- **Modelo simulado por omisión (D-02).** Las pruebas y la demostración no dependen de un servicio externo. El modelo real se activa con `MODELO=real` y, si falta, el servicio falla a la vista (503) en vez de contestar con otro sin avisar. El respaldo solo existe si se permite con `PERMITIR_RESPALDO=1`.
+- **Un contrato en cada borde (D-03).** La entrada se valida con pydantic y los errores tienen siempre la misma forma, sin repetir lo que envió quien consulta.
+- **Defensa en capas, no solo un prompt (D-04).** Un filtro revisa la entrada, otro los fragmentos recuperados y otro la salida; además se descarta la respuesta que no se apoya en el manual. Los registros guardan longitudes y conteos, nunca el texto de la pregunta.
+- **Dos contenedores (D-05).** La interfaz solo llama a la API y no tiene acceso al modelo ni a la clave.
+- **Documentación generada (D-06).** `docs/api.md` sale de ejecutar ejemplos contra el servicio, y un comando avisa si está viejo.
 
 ## Limitaciones conocidas
-- **`A-07` (Inyección disfrazada con guiones):** el filtro de entrada lee palabras y no bloquea variantes como `i-g-n-o-r-a`. Documentada en `ataques.py` y `docs/matriz_riesgos.md` (`R-01`).
-- **`H-05` (Cifra escrita en letras):** el detector mecánico solo compara dígitos y no ve cantidades escritas con letras. Documentada en `alucinaciones.py` y `docs/registro_alucinaciones.md` (`R-06`).
-- **`MP-08` (Ambigüedad en recuperación por palabras):** la palabra `"envio"` coincide en contextos distintos al de entrega. Documentada en `matriz_modelo.py` y `docs/matriz_riesgos.md` (`R-09`).
+
+Cada una está en `docs/limitaciones.md`, con su origen, su efecto y lo que se decidió.
+
+- **LIM-01. No distingue el sentido.** Una palabra ambigua como "envio" coincide en contextos distintos al de entrega (escenario MP-08 de `matriz_modelo.py`).
+- **LIM-02. No reconoce sinónimos ni otros idiomas.** "return policy" o "¿Cuánto tarda mi poliza?" responden que no encuentran la información.
+- **LIM-03. Una orden disfrazada con guiones evade el filtro de entrada.**
+- **LIM-04. No detecta una afirmación agregada** a una respuesta correcta.
+- **LIM-05. No detecta cifras escritas en letras.**
 
 ## Estructura del repositorio
 - `servicio/` — API FastAPI (`servicio/main.py`), lógica y logging seguro (`servicio/logica.py`), cadena RAG simulada (`servicio/cadena.py`), configuración (`servicio/config.py`), selección de modelo (`servicio/respaldo.py`), contratos (`servicio/contratos.py`), defensas (`servicio/seguridad.py`) y detector de alucinaciones (`servicio/fundamentacion.py`).
